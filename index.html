@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SPISCIO</title>
+
+<style>
+body {
+    margin: 0;
+    padding: 0;
+    background: black;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    font-family: Arial, sans-serif;
+}
+
+/* Center container */
+.container {
+    text-align: center;
+}
+
+/* Button */
+button {
+    padding: 14px 28px;
+    font-size: clamp(16px, 5vw, 22px);
+    border: none;
+    border-radius: 12px;
+    background: #ff00d4;
+    color: white;
+    cursor: pointer;
+    box-shadow: 0 0 20px #ff00d4;
+    transition: 0.3s;
+}
+
+button:hover {
+    transform: scale(1.1);
+}
+
+/* April Fool Text */
+#fool {
+    display: none;
+    font-size: clamp(40px, 12vw, 110px);
+    font-weight: bold;
+    text-align: center;
+    animation: crazyAnim 1s infinite;
+}
+
+/* Crazy animation */
+@keyframes crazyAnim {
+    0% { color: red; transform: scale(1) rotate(0deg); }
+    25% { color: yellow; transform: scale(1.2) rotate(5deg); }
+    50% { color: cyan; transform: scale(1) rotate(-5deg); }
+    75% { color: lime; transform: scale(1.3) rotate(3deg); }
+    100% { color: pink; transform: scale(1) rotate(0deg); }
+}
+
+/* Background flash */
+.flash {
+    animation: bgFlash 0.4s infinite;
+}
+
+@keyframes bgFlash {
+    0% { background: black; }
+    50% { background: #111; }
+    100% { background: black; }
+}
+
+/* Confetti */
+.confetti {
+    position: fixed;
+    width: 8px;
+    height: 8px;
+    top: -10px;
+    animation: fall linear forwards;
+}
+
+@keyframes fall {
+    to {
+        transform: translateY(110vh);
+        opacity: 0;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <button onclick="startPrank()">CLICK TO OPEN</button>
+    <div id="fool">😂 APRIL FOOL 😎🔥</div>
+</div>
+
+<script>
+function startPrank() {
+
+    // Hide button
+    document.querySelector("button").style.display = "none";
+
+    // Show text
+    let fool = document.getElementById("fool");
+    fool.style.display = "block";
+
+    // Background flash
+    document.body.classList.add("flash");
+
+    // Sound
+    let audio = new Audio("https://www.soundjay.com/human/laugh-02.mp3");
+    audio.play();
+
+    // Confetti rain
+    setInterval(() => {
+        for (let i = 0; i < 25; i++) {
+            let conf = document.createElement("div");
+            conf.classList.add("confetti");
+
+            conf.style.left = Math.random() * 100 + "vw";
+            conf.style.backgroundColor =
+                ["red","yellow","cyan","lime","pink","orange"][Math.floor(Math.random()*6)];
+            conf.style.animationDuration = (Math.random()*2 + 2) + "s";
+
+            document.body.appendChild(conf);
+
+            setTimeout(() => conf.remove(), 3000);
+        }
+    }, 300);
+}
+</script>
+
+</body>
+</html>
